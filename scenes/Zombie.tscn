@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://kqwtra5nwues"]
+
+[ext_resource type="Texture2D" uid="uid://bvrk5ia7qa012" path="res://assets/kenney_platformercharacters/PNG/Zombie/Poses/zombie_walk1.png" id="1_siap5"]
+[ext_resource type="Texture2D" uid="uid://jnt42t5uwigs" path="res://assets/kenney_platformercharacters/PNG/Zombie/Poses/zombie_walk2.png" id="2_e4xys"]
+[ext_resource type="AudioStream" uid="uid://bitxukjm6unhg" path="res://assets/zombie_kill.wav" id="4_siap5"]
+[ext_resource type="Script" uid="uid://dcni1vd3sy4vk" path="res://scenes/killzone.gd" id="4_v58xl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dta2r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_siap5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_e4xys")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t3ikf"]
+radius = 27.0
+height = 92.0
+
+[node name="Zombie" type="Node2D" unique_id=1165804915]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=342510962]
+sprite_frames = SubResource("SpriteFrames_dta2r")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.8332644
+flip_h = true
+
+[node name="Killzone" type="Area2D" parent="." unique_id=15942434]
+script = ExtResource("4_v58xl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1474698888]
+position = Vector2(-1, 10)
+shape = SubResource("CapsuleShape2D_t3ikf")
+
+[node name="Timer" type="Timer" parent="Killzone" unique_id=2013429482]
+
+[node name="ZombieKill" type="AudioStreamPlayer2D" parent="Killzone" unique_id=477469068]
+position = Vector2(-3337, -454)
+stream = ExtResource("4_siap5")
+
+[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
+[connection signal="timeout" from="Killzone/Timer" to="Killzone" method="_on_timer_timeout"]

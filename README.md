@@ -55,3 +55,14 @@ if Input.is_action_just_pressed("ui_up") and jump < 2:
 	elif not is_on_floor() and jump == 1:
 		jump += 1
 		velocity.y = jump_speed
+		
+## Tutorial 5: Assets Creation & Integration (Zombie & Audio)
+
+Di tutorial ini, fokusnya adalah memasukkan aset visual (*spritesheet*) dan audio ke dalam game. Saya membuat musuh berupa **Zombie** yang bisa jalan sendiri dan punya sistem suara yang dinamis.
+
+### Fitur yang Dibuat
+* **Gerak Otomatis**: Zombie dibuat simpel pakai `Node2D` dan langsung jalan ke kiri terus-menerus.
+* **Suara Dinamis (Proximity)**: Pakai `AudioStreamPlayer2D` supaya suara zombie makin kencang kalau dia makin dekat dengan posisi player.
+* **Killzone**: Area di sekitar zombie yang kalau disentuh player bakal memicu layar mati, suara teriak zombie, dan efek lambat (*slow motion*).
+
+Note: BGM dan SFX nya diambil dari https://pixabay.com/sound-effects/search/dead-zombie/

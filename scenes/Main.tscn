@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://dvlyhuf4uyjqv" path="res://scenes/Player.tscn" id="2_rvslj"]
+[ext_resource type="AudioStream" uid="uid://bi436w1q04j6w" path="res://assets/halloween_bgm.wav" id="3_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://kqwtra5nwues" path="res://scenes/Zombie.tscn" id="4_vcsgt"]
+[ext_resource type="Script" uid="uid://t1w2ieo0gksy" path="res://scenes/zombie.gd" id="5_c01mt"]
+[ext_resource type="AudioStream" uid="uid://c2wcvew7ghfus" path="res://assets/zombie_approaching.wav" id="6_c01mt"]
 
 [node name="Root" type="Node2D" unique_id=918599496]
 
@@ -14,5 +18,28 @@ position = Vector2(856, 324)
 [node name="Ground3" parent="." unique_id=1648397147 instance=ExtResource("1_elqb8")]
 position = Vector2(576, 394)
 
+[node name="Ground4" parent="." unique_id=1620664001 instance=ExtResource("1_elqb8")]
+position = Vector2(1208, 325)
+
+[node name="Ground5" parent="." unique_id=1487438764 instance=ExtResource("1_elqb8")]
+position = Vector2(1561, 324)
+
 [node name="Player" parent="." unique_id=2014434410 instance=ExtResource("2_rvslj")]
 position = Vector2(264, 209)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=742647620]
+
+[node name="BGM Music" type="AudioStreamPlayer" parent="." unique_id=333047075]
+stream = ExtResource("3_vcsgt")
+volume_db = -0.5
+autoplay = true
+
+[node name="Zombie" parent="." unique_id=880714716 instance=ExtResource("4_vcsgt")]
+position = Vector2(1668, 232)
+script = ExtResource("5_c01mt")
+detection_range = 1000.0
+
+[node name="Zombie Approaching" type="AudioStreamPlayer2D" parent="Zombie" unique_id=183677133]
+position = Vector2(-1669, -222)
+stream = ExtResource("6_c01mt")
+volume_db = 20.0
